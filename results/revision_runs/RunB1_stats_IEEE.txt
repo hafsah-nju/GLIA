@@ -1,0 +1,16 @@
+Run B1 - Statistical tests, IEEE-CIS, 5 seeds (Kaggle GPU T4 x2, 4664.7 s, finished 2026-12-08)
+Detector = XGBoost (fixed, deterministic across seeds); Retriever = GNN (seed-dependent)
+CR = causal relevance, with 95% bootstrap CI
+
+seed 42: det PR 0.4574 ROC 0.8787 | GNN PR 0.2896 ROC 0.8120 | CR -0.0032 [-0.0057,-0.0014] | PR diff CI [0.1556,0.1799] p=0.0005 | ROC diff CI [0.0615,0.0723]
+seed 43: det PR 0.4574 ROC 0.8787 | GNN PR 0.3210 ROC 0.8234 | CR  0.0038 [-0.0004, 0.0107] | PR diff CI [0.1238,0.1481] p=0.0005 | ROC diff CI [0.0499,0.0607]
+seed 44: det PR 0.4574 ROC 0.8787 | GNN PR 0.3028 ROC 0.8293 | CR -0.0060 [-0.0124,-0.0010] | PR diff CI [0.1413,0.1676] p=0.0005 | ROC diff CI [0.0439,0.0551]
+seed 45: det PR 0.4574 ROC 0.8787 | GNN PR 0.3007 ROC 0.8276 | CR -0.0046 [-0.0092,-0.0017] | PR diff CI [0.1442,0.1696] p=0.0005 | ROC diff CI [0.0458,0.0567]
+seed 46: det PR 0.4574 ROC 0.8787 | GNN PR 0.3086 ROC 0.8149 | CR -0.0053 [-0.0085,-0.0029] | PR diff CI [0.1359,0.1614] p=0.0005 | ROC diff CI [0.0587,0.0689]
+
+Detector PR-AUC  0.4574 +/- 0.0000
+Retriever PR-AUC 0.3045 +/- 0.0115
+CR               -0.0030 +/- 0.0039
+Paired bootstrap (seed 42): PR-AUC diff 0.1678 95% CI [0.1556, 0.1799], p=0.0005
+CR < 0.1 one-sided t-test (seed 42): t=-94.80, p=2.22e-135
+Wilcoxon signed-rank over seeds (detector > retriever): W=15.0, p=0.03125 (minimum attainable with n=5)

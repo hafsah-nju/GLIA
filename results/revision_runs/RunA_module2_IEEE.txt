@@ -1,0 +1,18 @@
+Run A - Module 2 corrected audit, IEEE-CIS, n_audit=100 (Kaggle GPU T4 x2, 4564.9 s, finished 2026-12-07)
+Values are [point, 95% CI low, 95% CI high]
+
+=== IEEE-CIS | Qwen/Qwen2.5-1.5B-Instruct ===
+n_audited 100, n_valid 98
+GS        0.4084 [0.3822, 0.4347]   (GS_chance 0.4603)
+VF        0.0204 [0.0000, 0.0510]
+dC        0.0028 [0.0000, 0.0064]
+accuracy  0.8571 [0.7857, 0.9184]
+CI        7.407  [0.000, 11.111]
+
+=== IEEE-CIS | Qwen/Qwen2.5-3B-Instruct ===
+n_audited 100, n_valid 85
+GS        0.4225 [0.3951, 0.4480]   (GS_chance 0.4360)
+VF        0.1529 [0.0824, 0.2353]
+dC        0.0324 [0.0212, 0.0447]
+accuracy  0.4353 [0.3294, 0.5412]
+CI        4.727  [3.395, 5.672]

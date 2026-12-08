@@ -1,0 +1,57 @@
+########## IEEE-CIS ##########
+  [find_ieee_cis_base] found IEEE-CIS files at: /kaggle/input/competitions/ieee-fraud-detection/
+  Running LLM sanity check before full Module 2 pass...
+----- RAW LLM OUTPUT -----
+'{\n  "anomalies": ["TransactionAmt", "card3", "V15"],\n  "reasoning_steps": [\n    "Identified the target node with an unusual transaction amount of $33.26.",\n    "Examined connected nodes for patterns indicating potential fraudulent activity.",\n    "Noted high influence on the target node\'s connections including \'card3\' and \'V15\'.",\n    "Concluded based on these features that there is a behavioral anomaly suggesting possible fraud."\n  ],\n  "verdict": "fraudulent",\n  "confidence": 0.9,\n  "cited_features": ["TransactionAmt", "card3", "V15"]\n}'
+---------------------------
+Parsed result: {'anomalies': ['TransactionAmt', 'card3', 'V15'], 'reasoning_steps': ['Identified the target node with an unusual transaction amount of $33.26.', 'Examined connected nodes for patterns indicating potential fraudulent activity.', "Noted high influence on the target node's connections including 'card3' and 'V15'.", 'Concluded based on these features that there is a behavioral anomaly suggesting possible fraud.'], 'verdict': 'fraudulent', 'confidence': 0.9, 'cited_features': ['TransactionAmt', 'card3', 'V15']}
+
+======================================================================
+GLIA — IEEE-CIS
+======================================================================
+Nodes: 590,540 | Edges: 4,695,430 | Labeled: 590,540 | Positive rate: 3.50%
+  Detector: IEEE-CIS XGBoost (tabular)  PR-AUC=0.4575  ROC-AUC=0.8780
+  Retriever: PR-AUC=0.3094  ROC-AUC=0.8043
+  Module 1 — Causal Relevance: CR=-0.0005  (Fidelity- mean=-0.0052)  -> Structurally inert — use tabular model only
+  Module 2 — Confabulation Index: CI=nan  GS=nan  VF=nan  dConf=nan  -> undefined (no parseable LLM outputs)
+--- Spectral diagnostics: IEEE-CIS ---
+  Nodes (full / spectrum sample): 590,540 / 8,000
+  Homophily ratio  : 0.950
+  Heterophily ratio: 0.050
+  Eigenvalue range : [-0.0000, 2.0000]  mean=1.0494 std=0.8284
+  Clustering coeff.: 0.0000
+  Effective diameter (largest CC, sampled): 2
+  Interpretation: spectrum is structured (high variance); HIGH homophily.
+
+
+########## Elliptic ##########
+  [find_elliptic_base] found Elliptic files at: /kaggle/input/datasets/organizations/ellipticco/elliptic-data-set/elliptic_bitcoin_dataset
+  Running LLM sanity check before full Module 2 pass...
+----- RAW LLM OUTPUT -----
+'{\n  "anomalies": ["agg_feat_135", "agg_feat_136", "agg_feat_138"],\n  "reasoning_steps": [\n    "The target node\'s aggregated features show significant negative values for certain features.",\n    "This could indicate unusual behavior or structural anomalies in the network."\n  ],\n  "verdict": "fraud",\n  "confidence": 0.9,\n  "cited_features": [\n    "agg_feat_135",\n    "agg_feat_136",\n    "agg_feat_138"\n  ]\n}'
+---------------------------
+Parsed result: {'anomalies': ['agg_feat_135', 'agg_feat_136', 'agg_feat_138'], 'reasoning_steps': ["The target node's aggregated features show significant negative values for certain features.", 'This could indicate unusual behavior or structural anomalies in the network.'], 'verdict': 'fraud', 'confidence': 0.9, 'cited_features': ['agg_feat_135', 'agg_feat_136', 'agg_feat_138']}
+
+======================================================================
+GLIA — Elliptic
+======================================================================
+Nodes: 203,769 | Edges: 468,710 | Labeled: 46,564 | Positive rate: 9.76%
+  Detector: Elliptic XGBoost (tabular)  PR-AUC=0.7919  ROC-AUC=0.9227
+  Retriever: PR-AUC=0.3278  ROC-AUC=0.8722
+  Module 1 — Causal Relevance: CR=-0.0134  (Fidelity- mean=-0.0049)  -> Structurally inert — use tabular model only
+  Module 2 — Confabulation Index: CI=nan  GS=nan  VF=nan  dConf=nan  -> undefined (no parseable LLM outputs)
+--- Spectral diagnostics: Elliptic ---
+  Nodes (full / spectrum sample): 203,769 / 8,000
+  Homophily ratio  : 0.954
+  Heterophily ratio: 0.046
+  Eigenvalue range : [-0.0000, 1.0000]  mean=0.5749 std=0.4869
+  Clustering coeff.: 0.0000
+  Effective diameter (largest CC, sampled): 2
+  Interpretation: spectrum is structured (high variance); HIGH homophily.
+
+
+########## YelpChi ##########
+Setting the default backend to "pytorch". You can change it in the ~/.dgl/config.json file or export the DGLBACKEND environment variable.  Valid options are: pytorch, mxnet, tensorflow (all lowercase)
+dgl not available — skipping YelpChi. Install with `pip install dgl` and re-run this cell.
+YelpChi skipped (loader returned None).
+DGL backend not selected or invalid.  Assuming PyTorch for now.

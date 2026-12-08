@@ -1,0 +1,240 @@
+{
+ "stats": {
+  "ieee": {
+   "det_pr": 0.4574,
+   "gnn_mean": 0.3045,
+   "gnn_sd": 0.0115,
+   "wilcoxon_p": 0.03125,
+   "cr_mean": -0.003,
+   "cr_sd": 0.0039,
+   "cr_seeds": [
+    -0.0032,
+    0.0038,
+    -0.006,
+    -0.0046,
+    -0.0053
+   ],
+   "gap_lo": 0.1238,
+   "gap_hi": 0.1799,
+   "cr_lo": -0.0124,
+   "cr_hi": 0.0107
+  },
+  "elliptic": {
+   "det_pr": 0.7879,
+   "gnn_mean": 0.3183,
+   "gnn_sd": 0.0408,
+   "wilcoxon_p": 0.03125,
+   "cr_mean": -0.0213,
+   "cr_sd": 0.0083,
+   "cr_seeds": [
+    -0.0328,
+    -0.0215,
+    -0.0253,
+    -0.0123,
+    -0.0145
+   ],
+   "gap_lo": 0.3802,
+   "gap_hi": 0.5264,
+   "cr_lo": -0.0602,
+   "cr_hi": -0.0012
+  },
+  "yelpchi": {
+   "det_pr": 0.8128,
+   "gnn_mean": 0.4829,
+   "gnn_sd": 0.0119,
+   "wilcoxon_p": 0.03125,
+   "cr_mean": -0.1061,
+   "cr_sd": 0.0151,
+   "cr_seeds": [
+    -0.1118,
+    -0.1143,
+    -0.0913,
+    -0.1236,
+    -0.0893
+   ],
+   "gap_lo": 0.2926,
+   "gap_hi": 0.3594,
+   "cr_lo": -0.1391,
+   "cr_hi": -0.0674
+  }
+ },
+ "m2": {
+  "columns": [
+   {
+    "label": "IEEE-CIS\\\\1.5B",
+    "n_audited": 100,
+    "n_valid": 98,
+    "GS": [
+     0.4084,
+     0.3822,
+     0.4347
+    ],
+    "GS_chance": 0.4603,
+    "VF": [
+     0.0204,
+     0.0,
+     0.051
+    ],
+    "dC": [
+     0.0028,
+     0.0,
+     0.0064
+    ],
+    "accuracy": [
+     0.8571,
+     0.7857,
+     0.9184
+    ],
+    "CI": [
+     7.407,
+     0.0,
+     11.111
+    ]
+   },
+   {
+    "label": "IEEE-CIS\\\\3B",
+    "n_audited": 100,
+    "n_valid": 85,
+    "GS": [
+     0.4225,
+     0.3951,
+     0.448
+    ],
+    "GS_chance": 0.436,
+    "VF": [
+     0.1529,
+     0.0824,
+     0.2353
+    ],
+    "dC": [
+     0.0324,
+     0.0212,
+     0.0447
+    ],
+    "accuracy": [
+     0.4353,
+     0.3294,
+     0.5412
+    ],
+    "CI": [
+     4.727,
+     3.395,
+     5.672
+    ]
+   },
+   {
+    "label": "Elliptic\\\\1.5B",
+    "n_audited": 100,
+    "n_valid": 100,
+    "GS": [
+     0.4954,
+     0.4847,
+     0.5043
+    ],
+    "GS_chance": 0.5,
+    "VF": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "dC": [
+     0.0009,
+     0.0,
+     0.0027
+    ],
+    "accuracy": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "CI": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "label": "YelpChi\\\\1.5B",
+    "n_audited": 100,
+    "n_valid": 98,
+    "GS": [
+     0.4966,
+     0.4932,
+     0.4991
+    ],
+    "GS_chance": 0.5,
+    "VF": [
+     0.1939,
+     0.1224,
+     0.2755
+    ],
+    "dC": [
+     0.0101,
+     0.0046,
+     0.0156
+    ],
+    "accuracy": [
+     0.4898,
+     0.3878,
+     0.5816
+    ],
+    "CI": [
+     19.192,
+     11.111,
+     37.778
+    ]
+   }
+  ]
+ },
+ "lgb": {
+  "roc": 0.9652,
+  "pr": 0.8146,
+  "f1": 0.7689,
+  "mcc": 0.7639
+ },
+ "cap": [
+  {
+   "cap": 5,
+   "edges": 229243,
+   "det_PR": 0.8128,
+   "gnn_PR": 0.437,
+   "CR": -0.0638,
+   "Fid_minus": -0.0621,
+   "verdict": "Inert"
+  },
+  {
+   "cap": 10,
+   "edges": 456727,
+   "det_PR": 0.8128,
+   "gnn_PR": 0.4802,
+   "CR": -0.132,
+   "Fid_minus": -0.1304,
+   "verdict": "Counter-indicative"
+  },
+  {
+   "cap": 20,
+   "edges": 905086,
+   "det_PR": 0.8128,
+   "gnn_PR": 0.4859,
+   "CR": -0.1634,
+   "Fid_minus": -0.1612,
+   "verdict": "Counter-indicative"
+  }
+ ],
+ "abstract_sentence": "The detector's lead is significant over five seeds, and a corrected audit finds that LLM rationales cite the detector's drivers no more often than chance.",
+ "seeds_paragraph": "\\textbf{Variation across seeds.} To test whether these gaps exceed run-to-run variation, the retriever was retrained with five seeds ($42$--$46$) on each dataset (Table~\\ref{tab:seeds}); the detector is deterministic given the data, so the seeds vary only the retriever. On every dataset and every seed the detector's PR-AUC exceeds the retriever's, and the $95\\%$ paired-bootstrap intervals of the PR-AUC and ROC-AUC differences exclude zero (bootstrap $p<0.001$ on each seed); over seeds, the one-sided Wilcoxon signed-rank test gives $p=0.031$ on each dataset, the smallest value attainable with five pairs. The retriever's PR-AUC varies little across seeds (standard deviation $0.0115$ on IEEE-CIS, $0.0408$ on Elliptic and $0.0119$ on YelpChi), far less than the gaps. The detector's PR-AUC in these reruns differs slightly from Table~\\ref{tab:detection} on Elliptic and YelpChi ($0.7879$ against $0.7919$ and $0.8128$ against $0.8168$) because they were run in a newer software environment; no conclusion changes.",
+ "cr_seeds_sentence": "Over five seeds (Table~\\ref{tab:seeds}) the mean CR is $-0.0030\\pm0.0039$ on IEEE-CIS, $-0.0213\\pm0.0083$ on Elliptic and $-0.1061\\pm0.0151$ on YelpChi. On every seed the upper end of the $95\\%$ bootstrap interval of CR lies below the relevance threshold of $0.1$ (one-sided $t$-test of $\\mathrm{CR}<0.1$ for seed $42$: $p<10^{-18}$ on each dataset), so the conclusion that no graph supports detection does not depend on the seed. IEEE-CIS and Elliptic are inert on every seed. On YelpChi, CR ranges from $-0.124$ to $-0.089$ across seeds: the graph is counter-indicative on three seeds and just inside the inert band on the others. The YelpChi verdict of Table~\\ref{tab:cr} is therefore borderline between the two bands, but on no seed does the graph support detection.",
+ "m2_paragraphs": "\\textbf{Corrected audit.} Table~\\ref{tab:m2} reports Module~2 under the corrected protocol of Section~\\ref{sec:module2}, and Fig.~\\ref{fig:llm} plots its main quantities. With verdicts normalised and the drivers citable, the reasoners returned usable outputs for $85$ to $100$ of the $100$ audited transactions in each configuration, including Elliptic and YelpChi, on which the pilot had produced none.\n\n\\emph{Grounding.} In every configuration GS is close to its chance level and below the threshold of $0.5$ required for a grounded rationale. The reasoners cited most of the twelve features they were shown (judged from the chance levels, about ten for the 1.5B and nine for the 3B reasoner on IEEE-CIS, and all twelve on Elliptic and YelpChi), so their citations barely separate the detector's drivers from the distractors. On IEEE-CIS the interval of the 1.5B reasoner lies wholly below chance ($0.408$ against $0.460$) and that of the 3B reasoner contains chance ($0.422$ against $0.436$); on Elliptic and YelpChi GS is at its chance level ($0.495$ and $0.497$ against $0.500$). The reasoners therefore do not single out the features the detector relied on, even when those features are shown and may be cited.\n\n\\emph{Sensitivity to structure.} For the 1.5B reasoner on IEEE-CIS and Elliptic, replacing the six retrieved neighbours with random transactions changed the verdict for $2\\%$ and $0\\%$ of transactions and moved the stated confidence by at most $0.003$ on average: its verdicts and confidence depend little on the neighbourhood the rationale describes, which reproduces, with normalised verdicts and without the detector's score in the prompt, the insensitivity of confidence seen in the pilot. The 3B reasoner on IEEE-CIS changed $15\\%$ of its verdicts with a confidence shift of $0.032$ ($\\mathrm{CI}=4.7$, between the two decision bands). On YelpChi the 1.5B reasoner behaved differently: it changed its verdict for $19\\%$ of the reviews ($\\mathrm{VF}=0.194$, interval $0.122$--$0.276$) while its stated confidence moved by only $0.010$ on average, giving $\\mathrm{CI}=19.2$ (interval $11.1$--$37.8$). It thus gave a different verdict on random evidence with almost the same confidence, which is the verdict-side signature of confabulation.\n\n\\emph{Decision rule.} No configuration is \\emph{grounded} ($\\mathrm{GS}>0.5$ and $\\mathrm{CI}<2$). YelpChi satisfies the CI condition of the \\emph{confabulated} rule ($\\mathrm{CI}>10$ over its whole interval) but not its grounding condition ($\\mathrm{GS}<0.1$), because a reasoner that cites nearly all the features shown obtains a GS near $0.5$ whatever it relies on; the fixed GS thresholds therefore need to be read against the chance level. For the 1.5B reasoner on IEEE-CIS and Elliptic, VF and $\\Delta C$ are both close to zero, so their ratio is unstable (for the 1.5B reasoner on IEEE-CIS its interval spans $0$ to $11.1$) and CI adds little beyond its two components. Read in terms of GS, VF and $\\Delta C$, the result is consistent across datasets: the rationales cite the detector's drivers no more often than chance, and their verdicts either largely ignore the structure they describe (IEEE-CIS, Elliptic) or change with it while the stated confidence barely moves (YelpChi). In neither case do they convey why the detector flagged a case.\n\n\\emph{Accuracy and model size.} Verdict accuracy is measured against the true labels of the audited transactions, which the detector ranks highest, so it mainly reflects how often a reasoner answers \\emph{fraud} and is not a measure of grounding. The larger reasoner was no better grounded than the smaller one (GS $0.422$ against $0.408$), reacted more to the scrambled structure (VF $0.153$ against $0.020$) and produced fewer usable outputs ($85$ against $98$).",
+ "m2_crossdataset_sentence": "In the pilot, the reasoner returned no parseable output on Elliptic and YelpChi. With the corrected prompt and verdict normalisation it returned usable outputs on all three datasets (Table~\\ref{tab:m2}), so Module~2 is now reported across datasets.",
+ "fig3_caption": "Module~2 under the corrected protocol (Table~\\ref{tab:m2}). (a) Grounding score with $95\\%$ bootstrap interval against its chance level; no configuration approaches the grounded threshold of $0.5$. (b) Verdict flip and confidence shift when the retrieved neighbours are replaced with random transactions. The values of the original pilot are given in Table~\\ref{tab:ci}.",
+ "summary_sentence": "a corrected Module~2 audit on all three datasets finds that the reasoner cites the detector's drivers no more often than chance, and that its verdicts either largely ignore the retrieved structure (IEEE-CIS, Elliptic) or change with it at almost unchanged confidence (YelpChi).",
+ "discussion_m2": "\\textbf{What Module~2 does and does not show.} The confabulation signature the index is designed to detect is a verdict that changes when the structure is destroyed while the stated confidence does not, with cited evidence disjoint from the detector's drivers. The corrected audit finds the first half of this signature on YelpChi, where the verdict changed for about one review in five at almost unchanged confidence, and a simpler failure on IEEE-CIS and Elliptic, where the verdicts and confidence of the 1.5B reasoner hardly depend on the neighbourhood the rationale describes. On all three datasets the cited features are no closer to the detector's drivers than random citation. The audit therefore answers the practical question Module~2 was built for: the rationales do not carry information about why the detector flagged the case. It also exposes two limitations of the index as originally specified: when VF and $\\Delta C$ are both close to zero their ratio CI is unstable, and when a reasoner cites nearly all the features it is shown, GS approaches a fixed value regardless of grounding, so GS must be compared with its chance level rather than with fixed thresholds.",
+ "lgb_paragraph": "With the XGBoost hyperparameters, LightGBM reaches only $0.2620$ PR-AUC. Tuned by a $30$-trial random search with early stopping on validation PR-AUC (Table~\\ref{tab:ablmodels}), it reaches $0.8146$ PR-AUC and $0.9652$ ROC-AUC on the test set, the best result in the table and $0.137$ PR-AUC above XGBoost. The low untuned score was therefore an artefact of under-tuning. The XGBoost baseline was not tuned in this way, so a structure-free model can reach considerably more than the reference of $0.6772$ used throughout Section~\\ref{sec:ablation}; the conclusion that no graph model reaches the structure-free baseline is unaffected.",
+ "conclusion_sentence": "On the explanation side, a corrected audit on all three datasets found that the reasoner cited the detector's drivers no more often than chance; when the retrieved neighbourhood was replaced with random transactions, the verdicts of the 1.5B reasoner barely changed on IEEE-CIS and Elliptic and changed for about one review in five on YelpChi with almost no change in stated confidence. In either case the rationales do not convey why the detector flagged a case.",
+ "fig2_caption": "(a) PR-AUC of the tabular detector and of the GAT retriever, rerun with five retriever seeds (retriever: mean, error bar one standard deviation; Table~\\ref{tab:seeds}); the annotated value is the PR-AUC deficit of the graph model. (b) Causal Relevance over the five seeds (bar: mean; dots: individual seeds). CR is negative on all three datasets and below the relevance threshold on every seed: IEEE-CIS and Elliptic lie in the inert band, and YelpChi lies at the boundary of the counter-indicative region ($\\mathrm{CR}\\le-0.1$). $h$ denotes the edge homophily ratio.",
+ "cap_paragraph": "\\textbf{Sensitivity to the degree cap.} Table~\\ref{tab:cap} repeats detection and Module~1 on YelpChi with the degree cap set to $5$, $10$ and $20$ (seed $42$). Retaining more edges changes the retriever's PR-AUC only slightly ($0.437$ to $0.486$), far below the detector's $0.813$, and makes CR steadily more negative ($-0.064$ at cap $5$, $-0.132$ at cap $10$, $-0.163$ at cap $20$). The YelpChi conclusion therefore does not depend on the cap: the cap of $10$ used in the main tables does not exaggerate the counter-indicative finding, and only with a very sparse graph (cap $5$) does CR fall into the inert band. A cap of $30$ ($1.34$M edges) exceeded the memory of the $16$~GB GPU during full-graph inference and could not be evaluated. The single-run value at cap $10$ ($-0.132$) is about two standard deviations below the five-seed mean of Table~\\ref{tab:seeds} ($-0.106\\pm0.015$), which reflects the run-to-run variation of the retriever on GPU.",
+ "cap_threat_sentence": "A sensitivity analysis over caps of $5$, $10$ and $20$ (Table~\\ref{tab:cap}) shows that retaining more edges makes CR more negative and leaves the retriever far below the detector, so the YelpChi conclusion does not depend on the cap of $10$; with a cap of $5$ the graph is inert rather than counter-indicative. Caps of $30$ or more, and the uncapped graph, exceed the memory of a single $16$~GB GPU and were not evaluated.",
+ "cap_limitation_item": "On YelpChi, the CR verdict depends on the degree cap: inert at a cap of $5$ and counter-indicative at larger caps (Table~\\ref{tab:cap}); caps of $30$ or more and the uncapped graph ($7.7$M edges) exceed the memory of a single $16$~GB GPU and were not evaluated.",
+ "cap_response_tail": "CR becomes steadily more negative as more edges are retained, and the retriever stays far below the detector at every cap (PR-AUC 0.437-0.486 against 0.813), so the YelpChi conclusion does not depend on the cap of 10; only at a cap of 5, where the graph is very sparse, does CR fall into the inert band. A cap of 30 exceeded the memory of the 16 GB T4 GPU and could not be evaluated. The threats-to-validity paragraph and the limitations now report this measured effect.",
+ "m2_response_core": "Results: in every configuration the grounding score is at its chance level (IEEE-CIS 1.5B 0.408 vs 0.460, 3B 0.422 vs 0.436; Elliptic 0.495 vs 0.500; YelpChi 0.497 vs 0.500), because the reasoners cite most or all of the twelve features shown. For the 1.5B reasoner on IEEE-CIS and Elliptic, replacing the retrieved neighbours with random transactions changes the verdict for 2% and 0% of transactions and the confidence by at most 0.003; the 3B reasoner on IEEE-CIS changes 15% of its verdicts (confidence shift 0.032, CI 4.7). On YelpChi the verdict changes for 19% of reviews (VF 0.194) while the confidence moves by only 0.010, so CI = 19.2 (95% interval 11.1-37.8), above the confabulation threshold of 10; the grounding condition of the rule (GS < 0.1) is not met because a reasoner citing nearly all shown features obtains GS near 0.5 regardless. So, as the reviewer suspected, the earlier near-zero GS was a prompt artefact; with the corrected prompt the rationales are still not grounded (they cite the detector's drivers no more often than chance), and their verdicts either ignore the structure they describe or change with it at unchanged confidence. The paper now states the result in terms of GS (against its chance level), VF and the confidence shift, notes that CI is unstable when VF and the confidence shift are both near zero, and no longer claims confabulation without qualification."
+}

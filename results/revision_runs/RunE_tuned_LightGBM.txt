@@ -1,0 +1,17 @@
+Run E - Tuned LightGBM, IEEE-CIS stratified 60/20/20 ablation protocol (Kaggle CPU, 5741 s, finished 2026-12-08)
+Same split, features and evaluation harness as the architecture ablation (Table "tab:arch").
+
+Re-run of the existing rows in the same session (reproduces the paper's values):
+  XGBoost (tabular)          ROC-AUC 0.9473 | PR-AUC 0.6777   (paper: 0.9461 / 0.6772)
+  LightGBM (XGBoost params)  ROC-AUC 0.8434 | PR-AUC 0.2622   (paper: 0.8433 / 0.2620)
+
+Random search, 30 trials, early stopping (100 rounds) on validation PR-AUC (average precision).
+Search space: learning_rate {0.01,0.03,0.05}; num_leaves {31,63,127,255}; min_child_samples {20,50,100};
+colsample_bytree {0.5,0.8}; reg_lambda {0,1,5}; scale_pos_weight {1, sqrt(N_neg/N_pos), N_neg/N_pos}; subsample 0.8; n_estimators <= 3000.
+Validation PR-AUC per trial: 0.8056 0.4635 0.8122 0.7757 0.8171 0.4835 0.3336 0.7959 0.8022 0.8152 0.3711 0.8197 0.8152 0.8173 0.8155
+                              0.8066 0.8128 0.7379 0.4879 0.2706 0.7937 0.8126 0.3236 0.8082 0.8149 0.8066 0.3236 0.8136 0.4706 0.4953
+Best (trial 12, val PR-AUC 0.8197): learning_rate 0.05, num_leaves 63, min_child_samples 20, colsample_bytree 0.8,
+  reg_lambda 1.0, scale_pos_weight 5.2516 (= sqrt(N_neg/N_pos)), subsample 0.8.
+
+TEST (held-out): LightGBM (tuned)  ROC-AUC 0.9652 | PR-AUC 0.8146 | F1 0.7689 | Precision 0.8366 | Recall 0.7113 | MCC 0.7639
+(F1/Precision/Recall/MCC use the same threshold rule as the other rows of the table.)

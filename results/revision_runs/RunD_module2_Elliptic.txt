@@ -1,0 +1,10 @@
+Run D - Module 2 corrected audit, Elliptic, n_audit=100 (Kaggle GPU T4 x2, same run as B2; total 2404.4 s, finished 2026-12-08)
+Values are [point, 95% bootstrap CI low, high]
+
+=== Elliptic | Qwen/Qwen2.5-1.5B-Instruct ===
+n_audited 100, n_valid 100
+GS        0.4954 [0.4847, 0.5043]   (GS_chance 0.5000 -> mean number of cited features rounds to all 12 shown)
+VF        0.0000 [0.0000, 0.0000]
+dC        0.0009 [0.0000, 0.0027]
+accuracy  1.0000 [1.0000, 1.0000]
+CI        0.000  [0.000, 0.000]

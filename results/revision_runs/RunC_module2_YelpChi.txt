@@ -1,0 +1,10 @@
+Run C (part 3) - Module 2 corrected audit, YelpChi (degree cap 10), n_audit=100 (Kaggle GPU T4 x2, version 4, 2456.1 s, 2026-12-08)
+Values are [point, 95% bootstrap CI low, high]
+
+=== YelpChi | Qwen/Qwen2.5-1.5B-Instruct ===
+n_audited 100, n_valid 98
+GS        0.4966 [0.4932, 0.4991]   (GS_chance 0.5000 -> mean number of cited features rounds to all 12 shown)
+VF        0.1939 [0.1224, 0.2755]
+dC        0.0101 [0.0046, 0.0156]
+accuracy  0.4898 [0.3878, 0.5816]
+CI        19.192 [11.111, 37.778]

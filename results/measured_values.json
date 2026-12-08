@@ -1,0 +1,234 @@
+{
+ "_comment": "Every number that appears in a table or figure of the GLIA manuscript, with the experiment that produced it. This file is the single source of truth; scripts/make_figures.py hard-codes the same values and must be kept in sync with it.",
+ "_protocols": {
+  "temporal": {
+   "description": "Leak-free temporal split: train on the earliest transactions, test on the latest. Used for all headline cross-dataset results (Tables 1-4, Figures 2-3).",
+   "ieee_cis_tabular_baseline_pr_auc": 0.4575
+  },
+  "stratified": {
+   "description": "60/20/20 stratified random split. Used for all ablations (Tables 5-7, Figure 4) because it is the protocol under which the comparable prior work reports.",
+   "ieee_cis_tabular_baseline_pr_auc": 0.6772
+  },
+  "_warning": "The two protocols are not interchangeable. Random stratification lets information from later transactions inform predictions about earlier ones, which inflates every absolute figure: the same XGBoost detector scores 0.6772 under stratification and 0.4575 under the temporal split. Never compare a number from one protocol against a number from the other."
+ },
+ "table_1_datasets": {
+  "_source": "01_cross_dataset_audit/",
+  "IEEE-CIS": {
+   "nodes": 590540,
+   "edges": 4695430,
+   "fraud_rate": 0.035,
+   "domain": "Transaction fraud"
+  },
+  "Elliptic": {
+   "nodes": 203769,
+   "edges": 468710,
+   "fraud_rate": 0.0976,
+   "domain": "Bitcoin AML"
+  },
+  "YelpChi": {
+   "nodes": 45954,
+   "edges": 456727,
+   "raw_edges_before_degree_cap": 7693958,
+   "fraud_rate": 0.1453,
+   "domain": "Review spam",
+   "note": "node degree capped at 10 for GPU memory"
+  }
+ },
+ "table_2_detection": {
+  "_source": "01_cross_dataset_audit/, temporal protocol",
+  "IEEE-CIS": {
+   "detector_pr_auc": 0.4575,
+   "detector_roc_auc": 0.878,
+   "gat_pr_auc": 0.3094,
+   "gat_roc_auc": 0.8043
+  },
+  "Elliptic": {
+   "detector_pr_auc": 0.7919,
+   "detector_roc_auc": 0.9227,
+   "gat_pr_auc": 0.3278,
+   "gat_roc_auc": 0.8722
+  },
+  "YelpChi": {
+   "detector_pr_auc": 0.8168,
+   "detector_roc_auc": 0.9443,
+   "gat_pr_auc": 0.4799,
+   "gat_roc_auc": 0.8024
+  }
+ },
+ "table_3_causal_relevance": {
+  "_source": "01_cross_dataset_audit/, Module 1",
+  "_definition": "CR = mean Fidelity+ over the 150 highest-risk test nodes; > 0.3 causally relevant, < 0.1 structurally inert",
+  "IEEE-CIS": {
+   "CR": -0.0005,
+   "fidelity_minus_mean": -0.0052,
+   "homophily": 0.95,
+   "verdict": "structurally inert"
+  },
+  "Elliptic": {
+   "CR": -0.0134,
+   "fidelity_minus_mean": -0.0049,
+   "homophily": 0.954,
+   "verdict": "structurally inert"
+  },
+  "YelpChi": {
+   "CR": -0.1209,
+   "fidelity_minus_mean": -0.1183,
+   "homophily": 0.77,
+   "verdict": "structurally inert"
+  }
+ },
+ "table_4_confabulation": {
+  "_source": "01_exploratory_and_superseded/temporal_fraud_gnn_5_pipelines__executed.ipynb, cell 27 (Pipeline 5), IEEE-CIS, temporal split. The cross-dataset notebook's Module 2 returned NaN on all three datasets.",
+  "_scope": "Module 2 returned NaN on Elliptic and YelpChi (the 1.5B reasoner produced no parseable JSON on those feature namespaces). The confabulation claim is confined to IEEE-CIS throughout the paper.",
+  "transactions_evaluated": 40,
+  "verdict_accuracy": 0.575,
+  "grounding_score_GS": 0.007,
+  "verdict_flip_VF": 0.6,
+  "confidence_shift_dC": 0.006,
+  "confabulation_index_CI": 100.0,
+  "_CI_formula": "CI = mean(VF) / (mean(dC) + eps) = 0.600 / 0.006 = 100.0",
+  "_caveats": "Verdicts compared as raw strings ('fraud' vs 'fraudulent' counted as a flip), so VF is an upper bound and accuracy is unreliable; citations restricted to 8 surface features not containing the TreeSHAP drivers, so GS is near zero by construction; detector score shown in the prompt. See glia_module2_corrected.py."
+ },
+ "table_5_architecture_ablation": {
+  "_source": "02_architecture_ablation/temporal_gnn_all_models.ipynb, stratified protocol",
+  "XGBoost (tabular, structure-free)": {
+   "roc_auc": 0.9461,
+   "pr_auc": 0.6772,
+   "f1": 0.6462,
+   "mcc": 0.6371
+  },
+  "LightGBM (tabular, structure-free)": {
+   "roc_auc": 0.8433,
+   "pr_auc": 0.262,
+   "f1": 0.3546,
+   "mcc": 0.331
+  },
+  "Proposed hybrid (v2 embeddings + XGBoost)": {
+   "roc_auc": 0.9442,
+   "pr_auc": 0.6681,
+   "f1": 0.6377,
+   "mcc": 0.6271
+  },
+  "Proposed retriever v2 (weighted BCE)": {
+   "roc_auc": 0.87,
+   "pr_auc": 0.46,
+   "f1": 0.44,
+   "mcc": null,
+   "note": "validation-set figures at best epoch (180); all other rows are held-out test figures"
+  },
+  "Proposed retriever v1 (focal loss)": {
+   "roc_auc": 0.7955,
+   "pr_auc": 0.2741,
+   "f1": 0.3138,
+   "mcc": 0.2919
+  },
+  "GraphSAGE": {
+   "roc_auc": 0.8607,
+   "pr_auc": 0.4011,
+   "f1": 0.409,
+   "mcc": 0.3917
+  },
+  "GCN": {
+   "roc_auc": 0.8094,
+   "pr_auc": 0.3129,
+   "f1": 0.3447,
+   "mcc": 0.3337
+  }
+ },
+ "table_7_component_ablation": {
+  "_source": "03_component_ablation/ (code: gnn_temporal_complete.ipynb Cell 17; figures recorded in Comparison_Report.docx)",
+  "_reference_run_note": "This run's v1 reference is 0.2929 PR-AUC against Table 5's 0.2741 for the same configuration. The 0.0188 spread is run-to-run variation and is used in Section 5.1 to bound which effects are reliable. All deltas are computed within this run.",
+  "reference_v1": {
+   "roc_auc": 0.8105,
+   "pr_auc": 0.2929,
+   "f1": 0.3196,
+   "precision": 0.384,
+   "recall": 0.2737,
+   "mcc": 0.3038,
+   "delta_pr_auc": null
+  },
+  "minus_residual_connections": {
+   "roc_auc": 0.749,
+   "pr_auc": 0.2285,
+   "f1": 0.2809,
+   "precision": 0.2995,
+   "recall": 0.2645,
+   "mcc": 0.2571,
+   "delta_pr_auc": -0.0644
+  },
+  "minus_multi_relational_edges": {
+   "roc_auc": 0.8055,
+   "pr_auc": 0.2513,
+   "f1": 0.3124,
+   "precision": 0.3569,
+   "recall": 0.2778,
+   "mcc": 0.2931,
+   "delta_pr_auc": -0.0416
+  },
+  "minus_graph_structural_feats": {
+   "roc_auc": 0.7979,
+   "pr_auc": 0.283,
+   "f1": 0.3182,
+   "precision": 0.3404,
+   "recall": 0.2986,
+   "mcc": 0.2958,
+   "delta_pr_auc": -0.0099
+  },
+  "minus_velocity_features": {
+   "roc_auc": 0.8039,
+   "pr_auc": 0.2912,
+   "f1": 0.3229,
+   "precision": 0.3541,
+   "recall": 0.2967,
+   "mcc": 0.3018,
+   "delta_pr_auc": -0.0017
+  },
+  "minus_focal_loss_to_BCE": {
+   "roc_auc": 0.8579,
+   "pr_auc": 0.3644,
+   "f1": 0.3818,
+   "precision": 0.4564,
+   "recall": 0.3282,
+   "mcc": 0.3684,
+   "delta_pr_auc": 0.0715
+  }
+ },
+ "spectral_diagnostics": {
+  "_source": "01_cross_dataset_audit/, spectral_diagnostics()",
+  "IEEE-CIS": {
+   "homophily": 0.95,
+   "eig_mean": 1.0494,
+   "eig_std": 0.8284,
+   "clustering": 0.0,
+   "effective_diameter": 2
+  },
+  "Elliptic": {
+   "homophily": 0.954,
+   "eig_mean": 0.5749,
+   "eig_std": 0.4869,
+   "clustering": 0.0,
+   "effective_diameter": 2
+  },
+  "YelpChi": {
+   "homophily": 0.77,
+   "eig_mean": 0.0154,
+   "eig_std": 0.0122,
+   "clustering": 0.0372,
+   "effective_diameter": 15
+  }
+ },
+ "environment": {
+  "platform": "Kaggle notebooks, single NVIDIA T4 GPU",
+  "torch": "2.10.0+cu128",
+  "key_packages": [
+   "torch-geometric",
+   "xgboost",
+   "scikit-learn",
+   "scipy",
+   "networkx",
+   "transformers"
+  ],
+  "llm": "Qwen/Qwen2.5-1.5B-Instruct, fp16, greedy decoding (do_sample=False)",
+  "seed": 42
+ }
+}

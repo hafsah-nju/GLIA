@@ -1,0 +1,18 @@
+Run C (part 1) - Statistical tests, YelpChi, 5 seeds, degree cap 10 (Kaggle GPU T4 x2, version 3, 2026-12-08)
+Detector = XGBoost (deterministic); Retriever = GNN (seed-dependent); CR with 95% bootstrap CI
+
+seed 42: det PR 0.8128 ROC 0.9429 | GNN PR 0.4796 ROC 0.8023 | CR -0.1118 [-0.1258,-0.0980] | PR diff CI [0.3148,0.3507] p=0.0005 | ROC diff CI [0.1324,0.1490]
+seed 43: det PR 0.8128 ROC 0.9429 | GNN PR 0.4837 ROC 0.8064 | CR -0.1143 [-0.1317,-0.0975] | PR diff CI [0.3118,0.3465] p=0.0005 | ROC diff CI [0.1284,0.1447]
+seed 44: det PR 0.8128 ROC 0.9429 | GNN PR 0.4782 ROC 0.7973 | CR -0.0913 [-0.1013,-0.0817] | PR diff CI [0.3165,0.3520] p=0.0005 | ROC diff CI [0.1372,0.1544]
+seed 45: det PR 0.8128 ROC 0.9429 | GNN PR 0.4706 ROC 0.8003 | CR -0.1236 [-0.1391,-0.1088] | PR diff CI [0.3234,0.3594] p=0.0005 | ROC diff CI [0.1345,0.1509]
+seed 46: det PR 0.8128 ROC 0.9429 | GNN PR 0.5024 ROC 0.8141 | CR -0.0893 [-0.1115,-0.0674] | PR diff CI [0.2926,0.3278] p=0.0005 | ROC diff CI [0.1209,0.1367]
+
+Detector PR-AUC  0.8128 +/- 0.0000
+Retriever PR-AUC 0.4829 +/- 0.0119
+CR               -0.1061 +/- 0.0151
+Paired bootstrap (seed 42): PR-AUC diff 0.3332 95% CI [0.3148, 0.3507], p=0.0005
+CR < 0.1 one-sided t-test (seed 42): t=-30.19, p=1.11e-65
+Wilcoxon signed-rank over seeds (detector > retriever): W=15.0, p=0.03125 (minimum attainable with n=5)
+
+(An earlier attempt, version 2, completed the same five seeds before failing on a name clash in the summary step;
+ its per-seed values differed slightly through GPU non-determinism: CR -0.1172, -0.1055, -0.0905, -0.1333, -0.0916.)

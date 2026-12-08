@@ -1,0 +1,7 @@
+Run C (part 2) - YelpChi degree-cap sensitivity, seed 42 (Kaggle GPU T4 x2, version 3, 2026-12-08)
+Detection + Module 1 (150 audited nodes) repeated for several degree caps.
+
+{'cap': 5,  'edges': 229243,  'det_PR': 0.8128, 'gnn_PR': 0.4370, 'CR': -0.0638, 'Fid_minus': -0.0621}
+{'cap': 10, 'edges': 456727,  'det_PR': 0.8128, 'gnn_PR': 0.4802, 'CR': -0.1320, 'Fid_minus': -0.1304}
+{'cap': 20, 'edges': 905086,  'det_PR': 0.8128, 'gnn_PR': 0.4859, 'CR': -0.1634, 'Fid_minus': -0.1612}
+cap 30 (1,343,057 edges): torch OutOfMemoryError during full-graph inference (predict_all) on the 16 GB T4 -> not evaluated.
